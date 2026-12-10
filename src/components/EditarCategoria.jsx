@@ -3,8 +3,8 @@ import Modal from "./Modal";
 import SelectorUsuarios from "./SelectorUsuarios";
 
 const EditarCategoria = ({ categoria, miembros, onEditar, onCerrar }) => {
-  const [guardando, setGuardando] = useState(false);
-  const [mensaje, setMensaje] = useState("");
+  const [guardando, setGuardando] = useState(false)
+  const [mensaje, setMensaje] = useState("")
 
   // Quien guarda en la API es el Tablero (onEditar)
   async function guardar(cambios) {

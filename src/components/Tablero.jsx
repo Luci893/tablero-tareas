@@ -6,9 +6,9 @@ import Navbar from "./Navbar";
 import { Avatares } from "./Avatar";
 import Columna from "./Columna";
 import { actualizarProyecto, traerProyectoPorId } from "../api/proyectosApi";
-import { actualizarCategoria, guardarCategoria, traerCategorias } from "../api/categoriasApi";
+import { actualizarCategoria, borrarCategoria, guardarCategoria, traerCategorias } from "../api/categoriasApi";
 import { buscarUsuarioPorEmail, traerUsuarios } from "../api/usuariosApi";
-import { actualizarTarea, guardarTarea, traerTareas } from "../api/tareasApi";
+import { actualizarTarea, borrarTarea, guardarTarea, traerTareas } from "../api/tareasApi";
 import FormRapido from "./FormRapido";
 import EditarCategoria from "./EditarCategoria";
 import TareaDetalle from "./TareaDetalle"
@@ -82,7 +82,7 @@ const Tablero = () => {
           // TODO 2: agregar al estado la categoría que devolvió json-server
           setCategorias([...categorias, res.data])
         } catch {
-            setAviso(ERROR_AL_GUARDAR);
+            setAviso(ERROR_AL_GUARDAR)
             return false
         }
     }
@@ -94,10 +94,31 @@ const Tablero = () => {
         const {data} = await actualizarCategoria(categoriaId, cambios)
         // TODO 5: reemplazarla en el estado por la que devolvió json-server
         setCategorias(categorias.map((categoria) => categoria.id === categoriaId ? data : categoria))
-        return true;
+        return true
       } catch {
-        setAviso(ERROR_AL_GUARDAR);
+        setAviso(ERROR_AL_GUARDAR)
       }
+    }
+
+    async function eliminarCategoria(categoriaId) {
+        try {
+            const tareasCategoria = tareas.filter((tarea) => tarea.categoriaId === categoriaId)
+
+            for(const tarea of tareasCategoria) {
+                await borrarTarea(tarea.id)
+            }
+            await borrarCategoria(categoriaId)
+
+            // Sacar las tareas borradas del estado de tareas
+            setTareas(tareas.filter((tarea) => tarea.categoriaId !== categoriaId))
+            // Sacar categoría del estado
+            setCategorias(categorias.filter((categoria) => categoria.id !== categoriaId))
+            
+            setCategoriaEditandoId(null)
+            
+        } catch (error) {
+            setAviso(ERROR_AL_GUARDAR)
+        }
     }
 
     async function crearTarea(titulo, categoriaId) {
@@ -109,7 +130,7 @@ const Tablero = () => {
               categoriaId: categoriaId,
               asignados: [],
               comentarios: []
-        };
+        }
 
         try {
             // TODO 4: guardarla y agregarla al estado
@@ -127,10 +148,9 @@ const Tablero = () => {
         try {
             const {data} = await actualizarTarea(tareaId, cambios)
             setTareas(tareas.map((tarea) => tarea.id === tareaId ? data : tarea))
-            return true;
+            
         } catch {
           setAviso(ERROR_AL_GUARDAR);
-          return false;
         }
     }
     
@@ -245,6 +265,7 @@ const Tablero = () => {
                             onCrearTarea={crearTarea}
                             // A cada <Columna>, una prop más:
                             onEditarCategoria={setCategoriaEditandoId}
+                            onEliminarCategoria={eliminarCategoria}
                             onAbrirTarea={setTareaAbiertaId}
                         />
                     ))}
@@ -276,7 +297,8 @@ const Tablero = () => {
                     categoria={categoriaEditando} 
                     miembros={miembros} 
                     onEditar={editarCategoria} 
-                    onCerrar={() => setCategoriaEditandoId(null)} />
+                    onCerrar={() => setCategoriaEditandoId(null)} 
+                    />
                 )}
 
             {tareaAbierta && (

@@ -1,11 +1,17 @@
 import TareaCard from "./TareaCard";
 import FormRapido from "./FormRapido";
 import { Avatares } from "./Avatar";
-import { Pencil } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
-const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCategoria, onAbrirTarea }) => {
+const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCategoria, onEliminarCategoria, onAbrirTarea }) => {
 
   const responsables = miembros.filter((miembro) => categoria.asignados?.includes(miembro.id)) /* TODO 1: los miembros cuyo id está en categoria.asignados */
+
+  function eliminar() {
+    if(window.confirm(`¿Esta seguro que desea eliminar la categoria ${categoria.nombre} y todas sus tareas?`)) {
+      onEliminarCategoria(categoria.id)
+    }
+  }
 
   return (
     // "--color" es una variable CSS: la usa el borde de arriba de la columna
@@ -24,6 +30,11 @@ const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCat
         <button className="btn-icono" onClick={() => onEditarCategoria(categoria.id) /* TODO 8: avisar con el id de esta categoría */} 
           aria-label={`Editar categoría ${categoria.nombre}`}>
             <Pencil size={14} />
+        </button>
+
+        <button className="btn-icono" onClick={eliminar}
+          aria-label={`Eliminar categoría ${categoria.nombre}`}>
+            <Trash2 size={14} />
         </button>
       </div>
 

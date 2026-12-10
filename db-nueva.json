@@ -176,14 +176,6 @@
       "id": 7
     },
     {
-      "nombre": "Postergado",
-      "proyectoId": 2,
-      "asignados": [
-        5
-      ],
-      "id": 8
-    },
-    {
       "nombre": "Pendiente",
       "proyectoId": 9,
       "asignados": [],
