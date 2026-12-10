@@ -1,0 +1,331 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombreCompleto": "Ana Gomez",
+      "email": "ana@mail.com",
+      "contrasena": "1234"
+    },
+    {
+      "id": 2,
+      "nombreCompleto": "Juan Perez",
+      "email": "juan@mail.com",
+      "contrasena": "1234"
+    },
+    {
+      "id": 3,
+      "nombreCompleto": "Luci Torres",
+      "email": "luci@gmail.com",
+      "contrasena": "222"
+    },
+    {
+      "id": 4,
+      "nombreCompleto": "Luci Torres",
+      "email": "luci2@gmail.com",
+      "contrasena": "1111"
+    },
+    {
+      "id": 5,
+      "nombreCompleto": "Luci Torres",
+      "email": "torres@gmail.com",
+      "contrasena": "rr"
+    },
+    {
+      "id": 6,
+      "nombreCompleto": "Yamila Val",
+      "email": "yamila@gmail.com",
+      "contrasena": "33"
+    },
+    {
+      "nombreCompleto": "Viviana Ramos",
+      "email": "viviana@gmail.com",
+      "contrasena": "vivi",
+      "id": 7
+    },
+    {
+      "nombreCompleto": "Melani Vivero",
+      "email": "melani.vivero@gmail.com",
+      "contrasena": "mel11",
+      "id": 8
+    }
+  ],
+  "proyectos": [
+    {
+      "id": 1,
+      "nombre": "App de tareas",
+      "usuarioId": 1,
+      "miembros": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "trabajo 1",
+      "usuarioId": 5,
+      "miembros": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "proyecto 1",
+      "usuarioId": 5,
+      "miembros": [
+        5
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "proyecto 2",
+      "usuarioId": 6,
+      "miembros": [
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "nombre": "Sistema de PetShop",
+      "usuarioId": 5,
+      "miembros": [
+        5
+      ],
+      "id": 5
+    },
+    {
+      "nombre": "Mi primer Proyecto",
+      "usuarioId": 4,
+      "miembros": [
+        4
+      ],
+      "id": 6
+    },
+    {
+      "nombre": "Proyecto Integrador",
+      "usuarioId": 4,
+      "miembros": [
+        4
+      ],
+      "id": 7
+    },
+    {
+      "nombre": "Proyecto de Informatica",
+      "usuarioId": 5,
+      "miembros": [
+        5
+      ],
+      "id": 8
+    },
+    {
+      "nombre": "Proyecto Análisis de Datos",
+      "usuarioId": 3,
+      "miembros": [
+        3
+      ],
+      "id": 9
+    },
+    {
+      "nombre": "Informe Final",
+      "usuarioId": 8,
+      "miembros": [
+        8,
+        7,
+        6,
+        3
+      ],
+      "id": 10
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "To Do",
+      "proyectoId": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Doing",
+      "proyectoId": 1
+    },
+    {
+      "id": 4,
+      "nombre": "Finished",
+      "proyectoId": 8
+    },
+    {
+      "nombre": "Pendiente",
+      "proyectoId": 2,
+      "asignados": [],
+      "id": 5
+    },
+    {
+      "nombre": "En proceso",
+      "proyectoId": 2,
+      "asignados": [
+        5
+      ],
+      "id": 6
+    },
+    {
+      "nombre": "Terminado",
+      "proyectoId": 2,
+      "asignados": [
+        5
+      ],
+      "id": 7
+    },
+    {
+      "nombre": "Postergado",
+      "proyectoId": 2,
+      "asignados": [
+        5
+      ],
+      "id": 8
+    },
+    {
+      "nombre": "Pendiente",
+      "proyectoId": 9,
+      "asignados": [],
+      "id": 9
+    },
+    {
+      "nombre": "En Proceso",
+      "proyectoId": 9,
+      "asignados": [],
+      "id": 10
+    },
+    {
+      "nombre": "Terminado",
+      "proyectoId": 9,
+      "asignados": [],
+      "id": 11
+    },
+    {
+      "nombre": "Pendiente",
+      "proyectoId": 4,
+      "asignados": [
+        6,
+        5
+      ],
+      "id": 12
+    },
+    {
+      "nombre": "Realizando",
+      "proyectoId": 4,
+      "asignados": [
+        5
+      ],
+      "id": 13
+    },
+    {
+      "nombre": "Finalizado",
+      "proyectoId": 4,
+      "asignados": [],
+      "id": 14
+    }
+  ],
+  "tareas": [
+    {
+      "id": 1,
+      "titulo": "Estudiar React",
+      "descripcion": "Repasar los hooks de React",
+      "proyectoId": 1,
+      "categoriaId": 1,
+      "asignados": [
+        1,
+        2
+      ],
+      "comentarios": [
+        {
+          "id": 1,
+          "usuarioId": 2,
+          "texto": "Empiezo por useEffect",
+          "fecha": "23/10/2026"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Crear el componente Ingreso",
+      "descripcion": "",
+      "proyectoId": 1,
+      "categoriaId": 2,
+      "asignados": [],
+      "comentarios": []
+    },
+    {
+      "titulo": "Hacer Curso de SQL Server",
+      "descripcion": "",
+      "proyectoId": 2,
+      "categoriaId": 5,
+      "asignados": [],
+      "comentarios": [],
+      "id": 3
+    },
+    {
+      "titulo": "Buscar información de SQL",
+      "descripcion": "",
+      "proyectoId": 2,
+      "categoriaId": 6,
+      "asignados": [
+        5
+      ],
+      "comentarios": [
+        {
+          "id": 1796407135379,
+          "usuarioId": 5,
+          "texto": "Buscar información en páginas oficiales",
+          "fecha": "4/12/2026"
+        },
+        {
+          "id": 1796407206598,
+          "usuarioId": 5,
+          "texto": "prueba 2",
+          "fecha": "4/12/2026"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "titulo": "Buscar información de SQL",
+      "descripcion": "",
+      "proyectoId": 9,
+      "categoriaId": 11,
+      "asignados": [
+        3
+      ],
+      "comentarios": [],
+      "id": 5
+    },
+    {
+      "titulo": "Crear Sesión Spark",
+      "descripcion": "Esto debe ser realizado en un notebook de google colab",
+      "proyectoId": 9,
+      "categoriaId": 10,
+      "asignados": [
+        3
+      ],
+      "comentarios": [],
+      "id": 6
+    },
+    {
+      "titulo": "Realizar investigación",
+      "descripcion": "",
+      "proyectoId": 4,
+      "categoriaId": 13,
+      "asignados": [
+        5
+      ],
+      "comentarios": [
+        {
+          "id": 1796859477944,
+          "usuarioId": 6,
+          "texto": "Debe realizarse antes del 12 de diciembre",
+          "fecha": "9/12/2026"
+        }
+      ],
+      "id": 7
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+import axios from "axios"
+
+const URL = "???"
+
+// Usuarios
+export const traerUsuarios = () => axios.get(${URL}/usuarios)
+buscarUsuarioPorEmail (email) 
+guardarUsuario  (usuario)
+
+// Proyectos
+traerProyectos (usuarioId) 
+traerProyectoPorId  (id) 
+guardarProyecto  (proyecto) 
+
+// Categorias
+ traerCategorias (proyectoId)
+guardarCategoria  (categoria) 
+
+// Tareas
+traerTareas (proyectoId)
+guardarTarea  (tarea) 
+actualizarTarea  (id, cambios) 
+
+
+
+//mock de la base de datos:
+{
+  "usuarios": [
+    { "id": 1, "nombreCompleto": "Ana Gomez", "email": "ana@mail.com", "contrasena": "1234" },
+    { "id": 2, "nombreCompleto": "Juan Perez", "email": "juan@mail.com", "contrasena": "1234" }
+  ],
+  "proyectos": [
+    { "id": 1, "nombre": "App de tareas", "usuarioId": 1 }
+  ],
+  "categorias": [
+    { "id": 1, "nombre": "To Do", "proyectoId": 1 },
+    { "id": 2, "nombre": "Doing", "proyectoId": 1 },
+    { "id": 3, "nombre": "Finished", "proyectoId": 1 }
+  ],
+  "tareas": [
+    {
+      "id": 1,
+      "titulo": "Estudiar React",
+      "descripcion": "Repasar los hooks de React",
+      "proyectoId": 1,
+      "categoriaId": 1,
+      "asignados": [1, 2],
+      "comentarios": [
+        { "id": 1, "usuarioId": 2, "texto": "Empiezo por useEffect", "fecha": "23/10/2026" }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Crear el componente Ingreso",
+      "descripcion": "",
+      "proyectoId": 1,
+      "categoriaId": 2,
+      "asignados": [],
+      "comentarios": []
+    }
+  ]
+}
