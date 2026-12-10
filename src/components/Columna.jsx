@@ -2,16 +2,14 @@ import TareaCard from "./TareaCard";
 import FormRapido from "./FormRapido";
 import { Avatares } from "./Avatar";
 import { Pencil, Trash2 } from "lucide-react";
+import { useState } from "react";
+import Confirmar from "./Confirmar";
 
 const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCategoria, onEliminarCategoria, onAbrirTarea }) => {
 
+  const [confirmando, setConfirmando] = useState(false)
+  
   const responsables = miembros.filter((miembro) => categoria.asignados?.includes(miembro.id)) /* TODO 1: los miembros cuyo id está en categoria.asignados */
-
-  function eliminar() {
-    if(window.confirm(`¿Esta seguro que desea eliminar la categoria ${categoria.nombre} y todas sus tareas?`)) {
-      onEliminarCategoria(categoria.id)
-    }
-  }
 
   return (
     // "--color" es una variable CSS: la usa el borde de arriba de la columna
@@ -27,15 +25,18 @@ const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCat
           {tareas.length}
         </span>
 
-        <button className="btn-icono" onClick={() => onEditarCategoria(categoria.id) /* TODO 8: avisar con el id de esta categoría */} 
-          aria-label={`Editar categoría ${categoria.nombre}`}>
-            <Pencil size={14} />
-        </button>
+        <div className="columna-acciones">
+          <button className="btn-icono btn-icono-editar" onClick={() => onEditarCategoria(categoria.id) /* TODO 8: avisar con el id de esta categoría */} 
+            aria-label={`Editar categoría ${categoria.nombre}`}>
+              <Pencil size={14} />
+          </button>
 
-        <button className="btn-icono" onClick={eliminar}
-          aria-label={`Eliminar categoría ${categoria.nombre}`}>
-            <Trash2 size={14} />
-        </button>
+          <button className="btn-icono btn-icono-eliminar" onClick={() => setConfirmando(true)}
+            aria-label={`Eliminar categoría ${categoria.nombre}`}>
+              <Trash2 size={14} />
+          </button>
+        </div>
+        
       </div>
 
       <div className="columna-responsables">
@@ -71,6 +72,16 @@ const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCat
           onCrear={(titulo) => onCrearTarea(titulo, categoria.id)}
         />
       </div>
+
+      {confirmando && (
+        <Confirmar 
+          titulo="Eliminar categoría"
+          texto={`¿Eliminar categoría "${categoria.nombre}" y todas sus tareas?`}
+          textoConfirmar="Eliminar"
+          onConfirmar={() => onEliminarCategoria(categoria.id)}
+          onCancelar={() => setConfirmando(false)}
+        />
+      )}
     </section>
   );
 };

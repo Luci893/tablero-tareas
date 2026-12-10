@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 // Ventana modal con la etiqueta <dialog> de HTML.
 // El navegador ya resuelve: cerrar con Escape, fondo oscuro y no poder usar lo de atrás.
-const Modal = ({ titulo, subtitulo, ancho, onCerrar, children }) => {
+const Modal = ({ titulo, subtitulo, ancho, onCerrar, className = "", children }) => {
   const dialogo = useRef(null)
 
   useEffect(() => {
@@ -14,10 +14,19 @@ const Modal = ({ titulo, subtitulo, ancho, onCerrar, children }) => {
     if (e.target === dialogo.current) onCerrar()
   }
 
+  let clases = "modal"
+
+  if(ancho) {
+    clases = clases + " modal-ancho"
+  }
+  if(className) {
+    clases = clases + " " + className
+  }
+
   return (
     <dialog
       ref={dialogo}
-      className={ancho ? "modal modal-ancho" : "modal"}
+      className={clases}
       onClose={onCerrar}
       onClick={clicEnFondo}
       aria-labelledby="modal-titulo"

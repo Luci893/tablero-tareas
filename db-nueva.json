@@ -63,8 +63,7 @@
       "nombre": "trabajo 1",
       "usuarioId": 5,
       "miembros": [
-        5,
-        8
+        5
       ]
     },
     {
@@ -80,9 +79,7 @@
       "nombre": "proyecto 2",
       "usuarioId": 6,
       "miembros": [
-        6,
-        5,
-        4
+        6
       ]
     },
     {
@@ -197,8 +194,7 @@
       "nombre": "Pendiente",
       "proyectoId": 4,
       "asignados": [
-        6,
-        5
+        6
       ],
       "id": 12
     },
@@ -206,7 +202,7 @@
       "nombre": "Realizando",
       "proyectoId": 4,
       "asignados": [
-        5
+        6
       ],
       "id": 13
     },
@@ -306,18 +302,44 @@
       "descripcion": "",
       "proyectoId": 4,
       "categoriaId": 13,
-      "asignados": [
-        5
-      ],
+      "asignados": [],
       "comentarios": [
         {
           "id": 1796859477944,
           "usuarioId": 6,
           "texto": "Debe realizarse antes del 12 de diciembre",
           "fecha": "9/12/2026"
+        },
+        {
+          "id": 1796938447562,
+          "usuarioId": 4,
+          "texto": "Comentario de prueba",
+          "fecha": "10/12/2026"
         }
       ],
       "id": 7
+    },
+    {
+      "titulo": "Tarea 1",
+      "descripcion": "",
+      "proyectoId": 4,
+      "categoriaId": 12,
+      "asignados": [
+        6
+      ],
+      "comentarios": [],
+      "id": 8
+    },
+    {
+      "titulo": "Tarea 2",
+      "descripcion": "",
+      "proyectoId": 4,
+      "categoriaId": 12,
+      "asignados": [
+        6
+      ],
+      "comentarios": [],
+      "id": 9
     }
   ]
 }

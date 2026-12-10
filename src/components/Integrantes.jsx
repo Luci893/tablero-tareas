@@ -1,11 +1,15 @@
 import { useState } from "react";
 import Modal from "./Modal";
 import { Avatar } from "./Avatar";
+import Confirmar from "./Confirmar";
+import { UserX } from "lucide-react";
 
-const Integrantes = ({ miembros, noMiembros, creadorId, onAgregar, onCerrar }) => {
-  const [error, setError] = useState("");
-  const [exito, setExito] = useState("");
-  const [enviando, setEnviando] = useState(false);
+const Integrantes = ({ miembros, noMiembros, creadorId, puedeQuitar, onQuitar, onAgregar, onCerrar }) => {
+  const [error, setError] = useState("")
+  const [exito, setExito] = useState("")
+  const [enviando, setEnviando] = useState(false)
+  const [quitandoId, setQuitandoId] = useState(null)
+  const [aQuitar, setAQuitar] = useState(null)
 
   async function agregar(e) {
     e.preventDefault();
@@ -38,7 +42,20 @@ const Integrantes = ({ miembros, noMiembros, creadorId, onAgregar, onCerrar }) =
     
   }
 
+  async function quitar() {
+    const miembro = aQuitar
+    setAQuitar(null) // cierra el cuadro
+
+    setQuitandoId(miembro.id)
+    try {
+      await onQuitar(miembro.id)
+    } finally {
+      setQuitandoId(null)
+    }
+  }
+
   return (
+    <>
     <Modal titulo="Integrantes del proyecto" onCerrar={onCerrar}>
       <ul className="lista-integrantes">
         {miembros.map((miembro) => (
@@ -46,6 +63,17 @@ const Integrantes = ({ miembros, noMiembros, creadorId, onAgregar, onCerrar }) =
               <Avatar usuario={miembro} />
               <span className="usuario-datos">{miembro.nombreCompleto}<small>{miembro.email}</small></span>
               {(miembro.id === creadorId) && <span className="chip">Creador</span>} 
+              {puedeQuitar && miembro.id !== creadorId && (
+                <button 
+                  type="button"
+                  className="btn btn-quitar"
+                  onClick={() => setAQuitar(miembro)}
+                  disabled={quitandoId !== null}
+                >
+                  <UserX size={15} />
+                  {quitandoId === miembro.id ? "Quitando..." : "Quitar"}
+                </button>
+              )}
             </li>
         ))}
       </ul>
@@ -113,7 +141,18 @@ const Integrantes = ({ miembros, noMiembros, creadorId, onAgregar, onCerrar }) =
         </div>
       </form>
     </Modal>
-  );
-};
+
+    {aQuitar && (
+      <Confirmar 
+        titulo="Quitar integrante"
+        texto={`¿Estas seguro de quitar a ${aQuitar.nombreCompleto} del proyecto`}
+        textoConfirmar="Sí, quitar"
+        onConfirmar={quitar}
+        onCancelar={() => setAQuitar(null)}
+      />
+    )}
+    </>
+  )
+}
 
 export default Integrantes;

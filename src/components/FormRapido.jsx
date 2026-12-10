@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Formulario de un solo campo que se abre con un botón (como en Trello).
 // Lo usamos para crear tareas y categorías.

@@ -160,9 +160,7 @@ const Tablero = () => {
     async function agregarIntegrante(email) {
       try {
         // TODO 1: buscar el usuario por email
-        console.log("1. buscando", email)
         const {data} = await buscarUsuarioPorEmail(email)
-        console.log("2. respuesta:", data)
         const usuario = data[0]
 
         // TODO 2: si no existe → return "No hay ningún usuario registrado con ese email."
@@ -171,14 +169,11 @@ const Tablero = () => {
         }
         // TODO 3: si ya es integrante → return `${usuario.nombreCompleto} ya es integrante del proyecto.`
         if(proyecto.miembros.includes(usuario.id)) {
-            console.log("Entro al if de integrante")
             return `${usuario.nombreCompleto} ya es integrante del proyecto.`
         }
         // TODO 4: actualizar el proyecto con miembros = los de antes + el id nuevo,
         // y guardar en el estado el proyecto que devolvió json-server
-        console.log("3. actualizando proyecto", proyecto.id)
         const respuesta = await actualizarProyecto(proyecto.id, { miembros: [...proyecto.miembros, usuario.id] })
-        console.log("4. proyecto actualizado:", respuesta.data)
         setProyecto(respuesta.data)
     
         // Si se registró después de abrir el tablero, todavía no está en la lista de usuarios
@@ -187,10 +182,52 @@ const Tablero = () => {
         }
     
         return "";
-      } catch {
+      } catch (error) {
         console.log("ERROR:", error)
         return "No se pudo conectar con el servidor. Intentá de nuevo.";
       }
+    }
+
+    async function quitarIntegrante(usuarioId) {
+        if(usuarioId === proyecto.usuarioId) return 
+
+        try {
+            // Quitar integrante del proyecto
+            const respuesta = await actualizarProyecto(proyecto.id, {
+                miembros: proyecto.miembros.filter((id) => id !== usuarioId)})
+            setProyecto(respuesta.data)
+
+            // Quitar integrante de las tareas en donde estaba asignado
+            const tareasNuevas = []
+            for(const tarea of tareas) {
+                if(tarea.asignados.includes(usuarioId)) {
+                    const { data } = await actualizarTarea(tarea.id, {
+                        asignados: tarea.asignados.filter((id) => id !== usuarioId)
+                    })
+                    tareasNuevas.push(data)
+                } else {
+                    tareasNuevas.push(tarea)
+                }
+            }
+            setTareas(tareasNuevas)
+
+            // Quitar integrante de las categorias en donde esta asignado
+            const categoriasNuevas = []
+            for(const categoria of categorias) {
+                if(categoria.asignados?.includes(usuarioId)) {
+                    const { data } = await actualizarCategoria(categoria.id, {
+                        asignados: categoria.asignados.filter((id) => id !== usuarioId)
+                    })
+                    categoriasNuevas.push(data)
+                } else {
+                    categoriasNuevas.push(categoria)
+                }
+            }
+            setCategorias(categoriasNuevas)
+
+        } catch {
+            setAviso(ERROR_AL_GUARDAR)
+        }
     }
 
     // Los "if" que cortan antes de dibujar, EN ESTE ORDEN:
@@ -313,8 +350,14 @@ const Tablero = () => {
             )}
 
             {verIntegrantes &&
-                <Integrantes miembros={miembros} noMiembros={noMiembros} creadorId={proyecto.usuarioId}
-                    onAgregar={agregarIntegrante} onCerrar={() => setVerIntegrantes(false)} />
+                <Integrantes 
+                    miembros={miembros} 
+                    noMiembros={noMiembros} 
+                    creadorId={proyecto.usuarioId}
+                    puedeQuitar={user.id === proyecto.usuarioId}
+                    onQuitar={quitarIntegrante}
+                    onAgregar={agregarIntegrante} 
+                    onCerrar={() => setVerIntegrantes(false)} />
             }
         </>
     );
