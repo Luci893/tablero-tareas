@@ -23,7 +23,7 @@ Aplicación web para organizar tareas en equipo, estilo Trello. Cada usuario pue
 | Peticiones | axios |
 | Íconos | lucide-react |
 | Estilos | CSS (`src/index.css`) |
-| Base de datos simulada | json-server (`db.json`) |
+| Base de datos simulada | json-server (`db-nueva.json`) |
  
 ## Estructura del repositorio
  
