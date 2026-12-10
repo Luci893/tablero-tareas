@@ -1,6 +1,4 @@
 
-README
- · MD
 # Tablero de tareas
  
 Aplicación web para organizar tareas en equipo, estilo Trello. Cada usuario puede crear proyectos, armar categorías (columnas), cargar tareas, asignarlas a los integrantes y comentarlas. Proyecto del curso de React.
