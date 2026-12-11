@@ -224,7 +224,7 @@
       "id": 16
     },
     {
-      "nombre": "Pendiente",
+      "nombre": "Pendientes",
       "proyectoId": 11,
       "asignados": [
         9,
@@ -403,7 +403,7 @@
       "titulo": "Inicializar repositorio y configurar entorno",
       "descripcion": "",
       "proyectoId": 11,
-      "categoriaId": 18,
+      "categoriaId": 19,
       "asignados": [
         1
       ],
@@ -414,12 +414,23 @@
       "titulo": "Descargar dependencias necesarias",
       "descripcion": "",
       "proyectoId": 11,
-      "categoriaId": 17,
+      "categoriaId": 18,
       "asignados": [
         9
       ],
       "comentarios": [],
       "id": 12
+    },
+    {
+      "titulo": "Crear carpetas para dividir archivos del proyecto",
+      "descripcion": "",
+      "proyectoId": 11,
+      "categoriaId": 17,
+      "asignados": [
+        1
+      ],
+      "comentarios": [],
+      "id": 13
     }
   ]
 }

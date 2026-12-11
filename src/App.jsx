@@ -17,7 +17,6 @@ function App() {
           <UserContextProvider>
             <Routes>
               <Route path="/" element={<Registro />} />
-              <Route path="/tareas" element={<Tarea />} />
               <Route path="/ingreso" element={<Ingreso />} />
               <Route path="/proyectos" element={<Proyectos />} />
               <Route path="/proyectos/:id" element={<Tablero />} />
