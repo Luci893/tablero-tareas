@@ -47,6 +47,12 @@
       "email": "melani.vivero@gmail.com",
       "contrasena": "mel11",
       "id": 8
+    },
+    {
+      "nombreCompleto": "Elena Martinez",
+      "email": "elena.martinez@gmail.com",
+      "contrasena": "elen.",
+      "id": 9
     }
   ],
   "proyectos": [
@@ -67,14 +73,6 @@
       ]
     },
     {
-      "id": 3,
-      "nombre": "proyecto 1",
-      "usuarioId": 5,
-      "miembros": [
-        5
-      ]
-    },
-    {
       "id": 4,
       "nombre": "proyecto 2",
       "usuarioId": 6,
@@ -86,7 +84,10 @@
       "nombre": "Sistema de PetShop",
       "usuarioId": 5,
       "miembros": [
-        5
+        5,
+        1,
+        8,
+        7
       ],
       "id": 5
     },
@@ -107,14 +108,6 @@
       "id": 7
     },
     {
-      "nombre": "Proyecto de Informatica",
-      "usuarioId": 5,
-      "miembros": [
-        5
-      ],
-      "id": 8
-    },
-    {
       "nombre": "Proyecto Análisis de Datos",
       "usuarioId": 3,
       "miembros": [
@@ -132,6 +125,15 @@
         3
       ],
       "id": 10
+    },
+    {
+      "nombre": "Aplicación de Control de Stock de Panadería",
+      "usuarioId": 9,
+      "miembros": [
+        9,
+        1
+      ],
+      "id": 11
     }
   ],
   "categorias": [
@@ -144,11 +146,6 @@
       "id": 2,
       "nombre": "Doing",
       "proyectoId": 1
-    },
-    {
-      "id": 4,
-      "nombre": "Finished",
-      "proyectoId": 8
     },
     {
       "nombre": "Pendiente",
@@ -211,6 +208,47 @@
       "proyectoId": 4,
       "asignados": [],
       "id": 14
+    },
+    {
+      "nombre": "En Ejecución",
+      "proyectoId": 5,
+      "asignados": [
+        5
+      ],
+      "id": 15
+    },
+    {
+      "nombre": "Pendiente",
+      "proyectoId": 5,
+      "asignados": [],
+      "id": 16
+    },
+    {
+      "nombre": "Pendiente",
+      "proyectoId": 11,
+      "asignados": [
+        9,
+        1
+      ],
+      "id": 17
+    },
+    {
+      "nombre": "Realizando",
+      "proyectoId": 11,
+      "asignados": [],
+      "id": 18
+    },
+    {
+      "nombre": "Terminado",
+      "proyectoId": 11,
+      "asignados": [],
+      "id": 19
+    },
+    {
+      "nombre": "Extra (requisitos de baja prioridad)",
+      "proyectoId": 11,
+      "asignados": [],
+      "id": 20
     }
   ],
   "tareas": [
@@ -340,6 +378,48 @@
       ],
       "comentarios": [],
       "id": 9
+    },
+    {
+      "titulo": "Dividir tareas entre integrantes",
+      "descripcion": "Se deben dividir las tareas dependiendo el rol de cada uno",
+      "proyectoId": 5,
+      "categoriaId": 15,
+      "asignados": [
+        1,
+        5,
+        7
+      ],
+      "comentarios": [
+        {
+          "id": 1797000478593,
+          "usuarioId": 5,
+          "texto": "Hola, yo me encargo del frontend",
+          "fecha": "11/12/2026"
+        }
+      ],
+      "id": 10
+    },
+    {
+      "titulo": "Inicializar repositorio y configurar entorno",
+      "descripcion": "",
+      "proyectoId": 11,
+      "categoriaId": 18,
+      "asignados": [
+        1
+      ],
+      "comentarios": [],
+      "id": 11
+    },
+    {
+      "titulo": "Descargar dependencias necesarias",
+      "descripcion": "",
+      "proyectoId": 11,
+      "categoriaId": 17,
+      "asignados": [
+        9
+      ],
+      "comentarios": [],
+      "id": 12
     }
   ]
 }

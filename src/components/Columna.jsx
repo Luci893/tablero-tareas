@@ -5,7 +5,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import Confirmar from "./Confirmar";
 
-const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCategoria, onEliminarCategoria, onAbrirTarea }) => {
+const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEliminarTarea, onEditarCategoria, onEliminarCategoria, onAbrirTarea }) => {
 
   const [confirmando, setConfirmando] = useState(false)
   
@@ -58,7 +58,13 @@ const Columna = ({ categoria, color, tareas, miembros, onCrearTarea, onEditarCat
 
         {/* TODO 5: una <TareaCard> por cada tarea */}
         {tareas.map((tarea) => (
-            <TareaCard key={tarea.id} tarea={tarea} miembros={miembros} onAbrir={onAbrirTarea}/>
+            <TareaCard 
+              key={tarea.id} 
+              tarea={tarea} 
+              miembros={miembros} 
+              onAbrir={onAbrirTarea}
+              onEliminar={onEliminarTarea}
+              />
         ))}
       </div>
 

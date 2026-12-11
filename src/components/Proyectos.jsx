@@ -1,28 +1,60 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import { SessionContext } from "../context/sessionContext";
-import { traerProyectos, guardarProyecto } from "../api/proyectosApi";
+import { traerProyectos, guardarProyecto, borrarProyecto } from "../api/proyectosApi";
 import { traerUsuarios } from "../api/usuariosApi";
 import Navbar from "./Navbar";
 import { Avatares } from "./Avatar";
 import Modal from "./Modal";
+import { borrarTarea, traerTareas } from "../api/tareasApi";
+import { borrarCategoria, traerCategorias } from "../api/categoriasApi";
+import { Trash2 } from "lucide-react";
+import Confirmar from "./Confirmar";
 
 const Proyectos = () => {
     const { user } = useContext(SessionContext);
+    const navigate = useNavigate()
 
     const [proyectos, setProyectos] = useState([]);
     const [usuarios, setUsuarios] = useState([]); // para mostrar los avatares de los integrantes
     const [cargando, setCargando] = useState(true);
     const [creando, setCreando] = useState(false);
     const [enviando, setEnviando] = useState(false);
+    const [aEliminar, setAEliminar] = useState(null)
     const [error, setError] = useState("");
+
+    async function eliminarProyecto() {
+        const proyecto = aEliminar
+        setAEliminar(null)
+
+        try {
+            // Borrar tareas del proyecto
+            const { data: tareasProyecto} = await traerTareas(proyecto.id)
+            for(const tarea of tareasProyecto) {
+                await borrarTarea(tarea.id)
+            }
+            // Borrar categorias del proyecto
+            const { data: categoriasProyecto } = await traerCategorias(proyecto.id)
+            for(const categoria of categoriasProyecto) {
+                await borrarCategoria(categoria.id)
+            }
+
+            // Borrar el proyecto y sacarlo del estado
+            await borrarProyecto(proyecto.id)
+            setProyectos(proyectos.filter((p) => p.id !== proyecto.id))
+
+        } catch(error) {
+            console.log(error)
+            setError("No se pudo eliminar el proyecto. Intentá de nuevo.")
+        }
+
+    }
 
     useEffect(() => {
         if (!user) return;
 
         traerProyectos()
             .then(({ data }) => {
-                console.log(data) 
                 setProyectos(data.filter(p => p.miembros?.includes(user.id))) })
             .catch((error) => {
                 console.log(error)
@@ -37,7 +69,6 @@ const Proyectos = () => {
         traerUsuarios()
             .then(({data: usuarios}) => {
                 setUsuarios(usuarios)
-                console.log("usuarios:", usuarios)
             })
             .catch((e) => {
                 console.log("Error al cargar usuarios", e)
@@ -58,10 +89,10 @@ const Proyectos = () => {
             // TODO 1: guardar el proyecto. El creador es el primer integrante:
             // { nombre, usuarioId: ..., miembros: [...] }
             const proyecto = {nombre: nombre, usuarioId: user.id, miembros: [user.id]}
-            const {data: idProyecto} = await guardarProyecto(proyecto)
+            const { data } = await guardarProyecto(proyecto)
 
             // TODO 2: ir al tablero del proyecto nuevo (usá el id que devuelve json-server)
-            return <Navigate to={`/proyectos/${idProyecto}`} />
+            navigate(`/proyectos/${data.id}`)
         } catch {
             setError("No se pudo crear el proyecto. Intentá de nuevo.")
             setEnviando(false)
@@ -117,20 +148,38 @@ const Proyectos = () => {
 
                 <div className="grilla-proyectos">
                     {/* TODO 6: por cada proyecto: */}
-                    {proyectos.map((p) => ( 
-                        <Link key={p.id} to={`/proyectos/${p.id}`} className="proyecto-card">
-                            <h2>{p.nombre}</h2>
-                            <p className="texto-suave">{textoCreador(p)}</p>
-                            <div className="proyecto-card-pie">
-                                <Avatares usuarios={usuarios.filter((u) => p.miembros.includes(u.id))} />
-                                <span className="texto-suave">{p.miembros.length} {p.miembros.length === 1 ? 'integrante' : 'integrantes'}</span>
-                            </div>
-                        </Link>
+                    {proyectos.map((p) => (
+                        <div key={p.id} className="proyecto-item">
+                            <Link to={`/proyectos/${p.id}`} className="proyecto-card">
+                                <h2>{p.nombre}</h2>
+                                <p className="texto-suave">{textoCreador(p)}</p>
+                                <div className="proyecto-card-pie">
+                                    <Avatares usuarios={usuarios.filter((u) => p.miembros.includes(u.id))} />
+                                    <span className="texto-suave">{p.miembros.length} {p.miembros.length === 1 ? 'integrante' : 'integrantes'}</span>
+                                </div>
+                            </Link>
+
+                            {p.usuarioId === user.id && (
+                                <button className="btn-icono btn-icono-eliminar proyecto-eliminar" onClick={() => setAEliminar(p)}
+                                    aria-label={`Eliminar proyecto ${p.nombre}`} title="Eliminar proyecto">
+                                        <Trash2 size={14} />
+                                </button>
+                            )}
+                        </div> 
                     ))
                     }
                 </div>
             </main>
-            {/* Al final, después de </main> */}
+            
+            {aEliminar && (
+                <Confirmar
+                    titulo="Eliminar proyecto"
+                    texto={`¿Eliminar "${aEliminar.nombre}" con todas sus categorías y tareas? Esta acción no se puede deshacer.`}
+                    textoConfirmar="Eliminar"
+                    onConfirmar={eliminarProyecto}
+                    onCancelar={() => setAEliminar(null)}
+                />
+            )}
 
             {/* TODO 5: si "creando" es true, mostrar: */}
             {creando && <Modal titulo="Nuevo proyecto" onCerrar={() => setCreando(false)}>

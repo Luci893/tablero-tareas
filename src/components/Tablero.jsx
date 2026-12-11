@@ -49,9 +49,9 @@ const Tablero = () => {
     const [verIntegrantes, setVerIntegrantes] = useState(false);
     const [aviso, setAviso] = useState("") // mensaje de error arriba del tablero
 
+
     useEffect(() => {
         // TODO 2: traer el proyecto. Si falla (.catch) → noEncontrado en true
-        console.log(proyectoId)
         traerProyectoPorId(proyectoId)
             .then((res) => {
                 setProyecto(res.data)
@@ -79,8 +79,9 @@ const Tablero = () => {
             const nuevaCategoria = {nombre: nombre, proyectoId: proyectoId, asignados: []}
             const res = await guardarCategoria(nuevaCategoria)
 
-          // TODO 2: agregar al estado la categoría que devolvió json-server
-          setCategorias([...categorias, res.data])
+            // TODO 2: agregar al estado la categoría que devolvió json-server
+            setCategorias([...categorias, res.data])
+            return true
         } catch {
             setAviso(ERROR_AL_GUARDAR)
             return false
@@ -136,8 +137,10 @@ const Tablero = () => {
             // TODO 4: guardarla y agregarla al estado
             const res = await guardarTarea(nuevaTarea)
             setTareas([...tareas, res.data])
+            return true
         } catch {
             setAviso(ERROR_AL_GUARDAR);
+            return false
         }
     }
 
@@ -148,13 +151,24 @@ const Tablero = () => {
         try {
             const {data} = await actualizarTarea(tareaId, cambios)
             setTareas(tareas.map((tarea) => tarea.id === tareaId ? data : tarea))
-            
+            return true
         } catch {
           setAviso(ERROR_AL_GUARDAR);
+          return false
         }
     }
     
     const tareaAbierta = tareas.find((tarea) => tarea.id === tareaAbiertaId) /* TODO 8: la tarea cuyo id es tareaAbiertaId */
+
+    async function eliminarTarea(tareaId) {
+        try {
+            await borrarTarea(tareaId)
+            setTareas(tareas.filter((tarea) => tarea.id !== tareaId))
+
+        } catch {
+            setAviso(ERROR_AL_GUARDAR)
+        }
+    }
 
     // Devuelve un texto con el error, o "" si salió bien
     async function agregarIntegrante(email) {
@@ -300,6 +314,7 @@ const Tablero = () => {
                             miembros={miembros} 
                             /* Y a cada <Columna> pasale una prop más: */
                             onCrearTarea={crearTarea}
+                            onEliminarTarea={eliminarTarea}
                             // A cada <Columna>, una prop más:
                             onEditarCategoria={setCategoriaEditandoId}
                             onEliminarCategoria={eliminarCategoria}
@@ -349,7 +364,7 @@ const Tablero = () => {
                 />
             )}
 
-            {verIntegrantes &&
+            {verIntegrantes && (
                 <Integrantes 
                     miembros={miembros} 
                     noMiembros={noMiembros} 
@@ -358,7 +373,7 @@ const Tablero = () => {
                     onQuitar={quitarIntegrante}
                     onAgregar={agregarIntegrante} 
                     onCerrar={() => setVerIntegrantes(false)} />
-            }
+            )}
         </>
     );
 };

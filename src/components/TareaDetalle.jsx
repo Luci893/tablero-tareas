@@ -1,14 +1,13 @@
 import { useContext, useState } from "react";
 import { SessionContext } from "../context/sessionContext";
 import Modal from "./Modal";
-// import { Avatar } from "./Avatar";
 import SelectorUsuarios from "./SelectorUsuarios";
 import { Avatar } from "./Avatar";
 
 const TareaDetalle = ({ tarea, categorias, miembros, usuarios, onEditar, onCerrar }) => {
-    const { user } = useContext(SessionContext);
-    const [guardando, setGuardando] = useState(false); // bloquea los controles mientras se guarda
-    const [mensaje, setMensaje] = useState("");
+    const { user } = useContext(SessionContext)
+    const [guardando, setGuardando] = useState(false) // bloquea los controles mientras se guarda
+    const [mensaje, setMensaje] = useState("")
 
     // Todos los cambios pasan por acá. Quien guarda en la API es el Tablero (onEditar)
     async function guardar(cambios) {
@@ -209,7 +208,7 @@ const TareaDetalle = ({ tarea, categorias, miembros, usuarios, onEditar, onCerra
                 </aside>
             </div>
         </Modal>
-    );
-};
+    )
+}
 
 export default TareaDetalle;

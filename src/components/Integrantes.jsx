@@ -24,8 +24,6 @@ const Integrantes = ({ miembros, noMiembros, creadorId, puedeQuitar, onQuitar, o
       // El Tablero busca el usuario y lo guarda. Devuelve un texto de error, o "" si salió bien
       const resultado = await onAgregar(form.elements.email.value.trim());
 
-      setEnviando(false);
-
       // TODO 6: si hay resultado → es un error: mostrarlo
       // si no → exito "Integrante agregado al proyecto." y limpiar el formulario
       if(resultado.length > 0) {
@@ -34,7 +32,8 @@ const Integrantes = ({ miembros, noMiembros, creadorId, puedeQuitar, onQuitar, o
           setExito("Integrante agregado al proyecto.")
           form.reset()
       }
-    } catch {
+    } catch(err) {
+      console.log("Error al agregar integrante", err)
       setError("No se pudo agregar al integrante")
     } finally {
       setEnviando(false)

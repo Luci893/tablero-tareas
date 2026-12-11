@@ -27,7 +27,6 @@ const Ingreso = () => {
             // TODO 2: buscar el usuario por email y guardarlo en "usuario"
             const {data} = await buscarUsuarioPorEmail(email.value)
             const usuario = data[0]
-            console.log(usuario)
 
             // TODO 3: si no existe o la contraseña no coincide → error "Email o contraseña incorrectos",
             // setEnviando(false) y cortar
@@ -39,7 +38,6 @@ const Ingreso = () => {
 
             // TODO 4: iniciar la sesión
             setEnviando(false)
-            console.log('Llego')
             login(usuario)
 
         } catch {

@@ -172,6 +172,12 @@ textarea.input { min-height: 80px; resize: vertical; }
 .proyecto-card h2 { font-size: 1.05rem; }
 .proyecto-card-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
 
+/* Contenedor de la tarjeta de proyecto */
+.proyecto-item { position: relative; display: flex; }
+.proyecto-item .proyecto-card { flex: 1; }
+.proyecto-eliminar { position: absolute; top: 10px; right: 10px; }
+.proyecto-item .proyecto-card h2 { padding-right: 36px; }
+
 /* =========================================================
    Avatares (iniciales del usuario)
    ========================================================= */
@@ -182,7 +188,20 @@ textarea.input { min-height: 80px; resize: vertical; }
   color: #fff; font-size: 0.72rem; font-weight: 700;
 }
 .avatar-chico { width: 24px; height: 24px; font-size: 0.62rem; }
-.avatar-mas { background: var(--columna); color: var(--texto-suave); }
+.avatar-mas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--columna);
+  color: var(--texto-suave);
+  white-space: nowrap;      /* "+" y el número siempre juntos */
+  width: auto;              /* crece según el contenido: +1, +2, +10 */
+  padding: 0 6px;
+  box-sizing: border-box;
+  line-height: 1;
+}
+.avatar-chico.avatar-mas { min-width: 24px; }
+.avatar:not(.avatar-chico).avatar-mas { min-width: 30px; }
 .avatares { display: inline-flex; }
 .avatares .avatar + .avatar { margin-left: -4px; }
 
@@ -242,6 +261,10 @@ textarea.input { min-height: 80px; resize: vertical; }
   box-shadow: var(--sombra-chica);
 }
 .tarea-card:hover { border-color: var(--acento); }
+/* Contenedor de la tarjeta de tarea */
+.tarea-item { position: relative; }
+.tarea-eliminar { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; }
+.tarea-item .tarea-titulo { padding-right: 26px; }
 .tarea-titulo { font-size: 0.92rem; overflow-wrap: anywhere; }
 .tarea-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .indicadores { display: flex; gap: 10px; color: var(--texto-suave); font-size: 0.8rem; }
