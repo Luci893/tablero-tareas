@@ -112,6 +112,7 @@ La aplicación queda disponible en la dirección que muestra Vite (por defecto `
 | GET | `/proyectos` y `/proyectos/:id` | Listar y traer un proyecto |
 | POST | `/proyectos` | Crear proyecto |
 | PATCH | `/proyectos/:id` | Modificar integrantes |
+| DELETE | `/proyectos/:id` | Eliminar Proyecto |
 | GET | `/categorias?proyectoId=...` | Categorías de un proyecto |
 | POST / PATCH / DELETE | `/categorias` y `/categorias/:id` | Crear, modificar y eliminar categorías |
 | GET | `/tareas?proyectoId=...` | Tareas de un proyecto |
@@ -132,9 +133,11 @@ Los comentarios viven dentro de la tarea: `{ id, usuarioId, texto, fecha }`.
  
 - Solo los integrantes de un proyecto pueden verlo y asignarse tareas o categorías.
 - Cada proyecto admite un máximo de 4 categorías.
+- Al eliminar un proyecto se eliminan sus categorías y tareas.
 - Al eliminar una categoría se eliminan también sus tareas.
-- Solo el creador del proyecto puede quitar integrantes, y no puede quitarse a sí mismo(por realizar).
-- Al quitar un integrante se lo elimina también de los asignados de tareas y categorías del proyecto(por realizar).
+- Al eliminar una tarea se eliminan también sus comentarios.
+- Solo el creador del proyecto puede quitar integrantes, y no puede quitarse a sí mismo.
+- Al quitar un integrante se lo elimina también de los asignados de tareas y categorías del proyecto.
  
 ## Usuarios de prueba
  
